@@ -1,0 +1,79 @@
+<div class="min-h-screen bg-slate-100 flex items-center justify-center p-6 font-sans">
+  <div class="bg-white w-full max-w-2xl rounded-3xl shadow-xl overflow-hidden">
+    
+    <div class="flex border-b">
+      <button class="w-1/2 py-4 text-sm font-bold text-gray-400">Login</button>
+      <button class="w-1/2 py-4 text-sm font-bold text-blue-600 border-b-2 border-blue-600">Register</button>
+    </div>
+
+    <div class="p-8">
+      <div class="text-center mb-6">
+        <h1 class="text-2xl font-black text-slate-900">JOB<span class="text-blue-600">HUB</span></h1>
+        <p class="text-gray-500 text-xs font-medium uppercase tracking-widest mt-1">Join the community</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">First Name</label>
+            <input type="text" formControlName="firstName" placeholder="John" class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Last Name</label>
+            <input type="text" formControlName="lastName" placeholder="Doe" class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Email Address</label>
+            <input type="email" formControlName="email" placeholder="name@gmail.com" class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Current Role</label>
+            <input type="text" formControlName="currentRole" placeholder="e.g. .NET Developer" class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Total Experience (Years)</label>
+            <input type="number" formControlName="totalExperience" placeholder="e.g. 3" class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Key Skills</label>
+            <input type="text" formControlName="keySkills" placeholder="C#, SQL, Angular" class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Professional Summary</label>
+          <textarea formControlName="summary" rows="2" placeholder="Briefly describe your expertise..." class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Upload Resume</label>
+          <div class="relative border-2 border-dashed border-gray-200 rounded-2xl p-4 text-center hover:border-blue-400 transition-all cursor-pointer bg-slate-50">
+            <input type="file" (change) = "onFileSelected($event)" class="absolute inset-0 opacity-0 cursor-pointer">
+            <div class="flex items-center justify-center gap-3">
+              <i class="fa-solid fa-file-pdf text-blue-500"></i>
+              <span class="text-xs font-bold text-slate-600">{{ selectedFile ? selectedFile.name : 'Choose PDF/Docx' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Password</label>
+          <input type="password" formControlName="password" placeholder="••••••••" class="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+        </div>
+
+        <button type="submit" [disabled]="registerForm.invalid || !selectedFile || isLoading"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-lg transition-all active:scale-95 disabled:opacity-50 mt-2">
+          {{ isLoading ? 'Processing...' : 'Create Account' }}
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+.form-input-md {
+  @apply flex-1 bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white focus:ring-4 focus:ring-teal-500/5 focus:border-teal-500/50 transition-all;
+}
+
+/* Custom Scrollbar for better UI on Desktop */
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Ensure icons don't shrink on mobile */
+i {
+    flex-shrink: 0;
+}

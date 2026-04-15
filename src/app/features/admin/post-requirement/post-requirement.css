@@ -1,0 +1,27 @@
+.form-label {
+  @apply text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 block;
+}
+
+.form-input {
+  @apply w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all;
+}
+
+/* Specific styling for Quill Editor to match the theme */
+::ng-deep .ql-toolbar.ql-snow {
+  border-radius: 12px 12px 0 0;
+  border-color: #e2e8f0 !important;
+  background: #f8fafc;
+}
+
+::ng-deep .ql-container.ql-snow {
+  border-radius: 0 0 12px 12px;
+  border-color: #e2e8f0 !important;
+  min-height: 250px;
+  font-family: 'Inter', sans-serif !important;
+}
+
+::ng-deep .ql-editor.ql-blank::before {
+  font-style: normal;
+  color: #cbd5e1;
+  font-size: 14px;
+}

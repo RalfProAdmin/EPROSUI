@@ -1,0 +1,96 @@
+<div class="flex h-screen bg-slate-50 overflow-hidden font-sans">
+  
+  <aside class="w-20 lg:w-64 bg-[#0f172a] flex flex-col shadow-2xl transition-all duration-300">
+    <div class="p-6">
+      <h1 class="text-teal-500 font-black text-xl tracking-tight uppercase hidden lg:block">
+        Epros <span class="text-slate-400 block text-[10px] tracking-[0.3em]">Careerhub</span>
+      </h1>
+      <div class="lg:hidden h-8 w-8 bg-teal-500 rounded-lg mx-auto"></div>
+    </div>
+    
+    <nav class="flex-1 px-4 space-y-2">
+      <a routerLink="/admin/dashboard" routerLinkActive="bg-[#006D77] text-white shadow-lg shadow-blue-500/20" 
+         class="flex items-center gap-3 px-4 py-3 text-slate-400 rounded-xl text-sm font-bold transition-all hover:text-white group">
+        <i class="fa-solid fa-briefcase"></i> <span class="hidden lg:block">Requirements</span>
+      </a>
+
+      <a routerLink="/admin/manage-master-data" routerLinkActive="bg-[#006D77] text-white shadow-lg shadow-blue-500/20" 
+         class="flex items-center gap-3 px-4 py-3 text-slate-400 rounded-xl text-sm font-bold transition-all hover:text-white">
+        <i class="fa-solid fa-database"></i> <span class="hidden lg:block">Master Data</span>
+      </a>
+      
+      <div routerLink="/portal" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white transition-all text-sm cursor-pointer">
+        <i class="fa-solid fa-arrow-left"></i> <span class="hidden lg:block">Back to Portal</span>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 overflow-y-auto p-6 md:p-12">
+    <div class="max-w-5xl mx-auto">
+      
+      <header class="mb-10">
+        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Master Data Management</h1>
+        <p class="text-sm text-slate-500 mt-1 font-medium">Standardize Skills and Locations used across all job postings.</p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden flex flex-col">
+          <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/30">
+            <h2 class="font-bold text-slate-800 flex items-center gap-3">
+              <div class="h-8 w-8 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xs">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              Master Skills
+            </h2>
+            <span class="text-[10px] font-black text-slate-400 bg-white border px-2 py-1 rounded-md">{{ skills.length }} ITEMS</span>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <div class="flex gap-2">
+              <input type="text" [(ngModel)]="newSkill" (keyup.enter)="addSkill()" 
+                     placeholder="e.g., Angular, SQL" class="form-input-md">
+              <button (click)="addSkill()" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase active:scale-95 transition-all">Add</button>
+            </div>
+
+            <div class="max-h-[400px] overflow-y-auto pr-2 space-y-2 custom-scroll">
+              <div *ngFor="let s of skills" class="flex items-center justify-between p-3 bg-slate-50 rounded-xl hover:bg-slate-100 group transition-all">
+                <span class="text-sm font-bold text-slate-700">{{ s.skillName }}</span>
+                <button (click)="deleteSkill(s.skillId)" class="text-slate-300 hover:text-red-500 transition-colors">
+                  <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden flex flex-col">
+          <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/30">
+            <h2 class="font-bold text-slate-800 flex items-center gap-3">
+              <div class="h-8 w-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xs">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              Master Locations
+            </h2>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <div class="flex gap-2">
+              <input type="text" [(ngModel)]="newLocation" (keyup.enter)="addLocation()" 
+                     placeholder="e.g., Bangalore, Remote" class="form-input-md">
+              <button (click)="addLocation()" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase active:scale-95 transition-all">Add</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <div *ngFor="let loc of locations" class="group flex items-center gap-2 bg-slate-50 border border-slate-100 px-3 py-2 rounded-xl hover:border-red-200 hover:bg-red-50 transition-all">
+                <span class="text-xs font-bold text-slate-600 group-hover:text-red-600">{{ loc.locationName }}</span>
+                <i (click)="deleteLocation(loc.locationId)" class="fa-solid fa-circle-xmark text-slate-300 cursor-pointer hover:text-red-500 transition-colors text-sm"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
